@@ -7,7 +7,8 @@ import { join } from "node:path";
 
 const inputDir = process.env.MAKEFUN_INPUT_DIR ?? "/input";
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-const name = readdirSync(inputDir).find((f) => f.endsWith(".in")) ?? readdirSync(inputDir)[0];
+const files = readdirSync(inputDir);
+const name = files.find((f) => f.endsWith(".in")) ?? files[0];
 
 let text = readFileSync(join(inputDir, name), "latin1");
 if (text.includes("_")) {
